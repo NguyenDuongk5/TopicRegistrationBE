@@ -137,18 +137,29 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 // Middleware Pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
+//if (app.Environment.IsDevelopment())
+//{
+//    app.UseSwagger();
 
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint(
-            "/swagger/v1/swagger.json",
-            "Hệ thống quản lý đề tài v1"
-        );
-    });
-}
+//    app.UseSwaggerUI(c =>
+//    {
+//        c.SwaggerEndpoint(
+//            "/swagger/v1/swagger.json",
+//            "Hệ thống quản lý đề tài v1"
+//        );
+//    });
+//}
+// Middleware Pipeline
+
+app.UseSwagger();
+
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint(
+        "/swagger/v1/swagger.json",
+        "Hệ thống quản lý đề tài v1"
+    );
+});
 
 if (!app.Environment.IsProduction())
 {
