@@ -140,13 +140,20 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
+
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Hệ thống quản lý đề tài v1");
+        c.SwaggerEndpoint(
+            "/swagger/v1/swagger.json",
+            "Hệ thống quản lý đề tài v1"
+        );
     });
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsProduction())
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles(); // For file uploads/downloads
 app.UseCors("AllowAll");
 app.Use(async (context, next) =>
