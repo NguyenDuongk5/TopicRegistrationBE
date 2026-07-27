@@ -137,19 +137,6 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 // Middleware Pipeline
-//if (app.Environment.IsDevelopment())
-//{
-//    app.UseSwagger();
-
-//    app.UseSwaggerUI(c =>
-//    {
-//        c.SwaggerEndpoint(
-//            "/swagger/v1/swagger.json",
-//            "Hệ thống quản lý đề tài v1"
-//        );
-//    });
-//}
-// Middleware Pipeline
 
 app.UseSwagger();
 
@@ -187,6 +174,10 @@ app.Use(async (context, next) =>
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapGet("/", () =>
+{
+    return "Topic Registration API is running";
+});
 
+app.MapControllers();
 app.Run();
