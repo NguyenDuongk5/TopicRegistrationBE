@@ -10,7 +10,24 @@ using TopicRegistrationRepo.Repo;
 using TopicRegistrationService.Service;
 using TopicRegistrationAPI.Services;
 
-var builder = WebApplication.CreateBuilder(args);
+//var builder = WebApplication.CreateBuilder(args);
+var options = new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Directory.GetCurrentDirectory()
+};
+
+var builder = WebApplication.CreateBuilder(options);
+
+// Tắt File Watcher trên Render
+builder.Configuration.Sources.Clear();
+
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json",
+                 optional: true,
+                 reloadOnChange: false)
+    .AddEnvironmentVariables();
 
 // Database Configuration
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
