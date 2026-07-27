@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Frontend
+node_modules/
+dist/
+
+# User files
+*.user
+*.suo
+
+# Logs
+*.log

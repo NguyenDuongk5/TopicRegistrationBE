@@ -1,0 +1,6 @@
+@TopicRegistrationAPI_HostAddress = http://localhost:5098
+
+GET {{TopicRegistrationAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
